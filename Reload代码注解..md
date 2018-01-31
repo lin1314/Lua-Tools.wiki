@@ -5,11 +5,11 @@
 原理: 
 
 1. 热更前, 先缓存旧模块数据, 重置加载标记标记.
-
+```lua
    	local oldmodule = _G[ mname ]
    	_G[ mname ] = nil
    	package.loaded[mname]=nil
-
+```
 2. require 新模块
 
    - 需要是用pcall, 不会在错误时, 直接退出执行体.
