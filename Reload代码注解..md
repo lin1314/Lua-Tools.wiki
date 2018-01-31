@@ -33,19 +33,13 @@
      ```lua
      debug.setupvalue(env_f, i, old_value)
      ```
-
-
    - newmodule中upvalue为table, 替换oldmodule中的table.  
-
-     - ​
-
-
      - table中 pairs可以遍历的, key, val 全部替换为old_value[key].
      - function 需要递归处理upvalues.
 
-   - new
+   - 未整理, 可直接看代码注释.
 
-4. ​
+4. 核心代码及注释.​
 
 ```lua
 function hotfix(oldmodule, newmodule) -- 核心热更函数
@@ -199,10 +193,6 @@ end
   > lcFoo() -- 这种写法, 存了老版本的地址, 最终会调用老式的函数体, 热更不到.
 
   ​
-
-  ​
-
-
 - 看热更遇到的最大疑惑是, module里面的local部分
 
   local variable, local function 我都无法使用 pairs遍历出来.  此时知道对function可以有up value 的更新.
@@ -213,6 +203,12 @@ end
   - [词法分析 虚拟机概述](http://www.codedump.info/?p=310)
   - [Lua栈](http://www.codedump.info/?p=335)
 
+### 为什么不完美
+  - 对编写代码还有所约定上的限制. 不支持在其他文件中编写 `local foo = Test.Foo;  foo()`
+    -这种写法热更不了.
+  - 尚未严谨测试.
+
+## 以下是我开始尝试接触热更Lua代码的时候, 遇到的问题.
   ###什么是function 的up value呢?
 
   - [Lua热更新(hotfix)](http://blog.csdn.net/jq0123/article/details/51819588)我在这里找到答案
